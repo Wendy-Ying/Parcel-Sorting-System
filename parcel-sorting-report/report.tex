@@ -1,0 +1,57 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\definecolor{heading}{HTML}{23445B}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\titlespacing*{\section}{0pt}{0.9em}{0.35em}
+\title{\vspace{-1.2em}\textbf{Parcel Sorting System}\\[0.3em]\large SYSH5000 Individual OPM System Modeling Report\vspace{-0.8em}}
+\author{Student Name: Yiwen YING \quad Student Number: 50054441}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-1.2em}
+
+\section{System Overview and Core SD Components}
+
+The \textbf{Parcel Sorting System} changes a \textit{Parcel} from \textit{unsorted} to \textit{sorted}. Parcel sorting is a routine logistics task that combines information processing with physical handling. It was selected because this combination makes both automation and human intervention relevant to one system model. The system replaces part of manual sorting to reduce operators' workload and support timely delivery.
+
+\textbf{1. Main system process --- Parcel Sorting.} The process receives a task, checks whether automatic handling is suitable, identifies the parcel, determines its destination, routes it, and confirms the result. Parcels requiring human attention are handled by the operator.
+
+\textbf{2. Operand --- Parcel.} The parcel is the object acted upon. Its \textit{Parcel Sorting Status} changes from \textit{unsorted} to \textit{sorted} when sorting is confirmed.
+
+\textbf{3. Beneficiary --- Logistics Operator.} The primary beneficiary performs and oversees sorting. Automating identification, destination determination, and routing reduces routine work and frees capacity for exceptional parcels and quality checks. This allocation lets the operator focus on cases that the automatic path cannot handle, while retaining a role in maintaining sorting accuracy. The \textit{Sorting Supervisor} also benefits from confirmation and oversight; the logistics provider benefits indirectly through timely delivery and lower labor cost.
+
+\textbf{4. Enablers.} The \textit{Barcode Scanner} supports identification, the \textit{Conveyor System} supports routing, and the \textit{Logistics Facility} provides the setting. The operator handles parcels requiring human processing, while the supervisor participates in confirmation. \textit{Power Supplying} supports scanner and conveyor operation.
+
+\textbf{5. Resulting value and state change.} The intended result is a sorted parcel with reduced operator workload and improved sorting efficiency. \textit{Shipment Scheduling} is an environmental influence: a new schedule may increase parcel volume and raise \textit{Operator Workload} from \textit{low} to \textit{high}, affecting efficiency and the operator's ability to manage sorting.
+
+\newpage
+\section{SD1 Process Flow and Structural Relations}
+
+The in-zoomed SD1 decomposes \textit{Parcel Sorting} into the following steps:
+
+\textbf{1. Receive and assess.} A new parcel with status \textit{unsorted} triggers \textit{Task Receiving}. \textit{Automatic Ability Checking} then yields \textit{Automatic Ability}, with states \textit{no need of human} and \textit{need of human}. The check considers parcel characteristics such as shape, excess weight, and other special cases. Its outcome provides the decision point for selecting a handling path.
+
+\textbf{2. Identify and determine the destination.} When the scanner is present and the ability state is \textit{no need of human}, \textit{Parcel Identifying} yields \textit{Identification Data} and \textit{Operating Method}. The latter may indicate special treatment from the code information, so routing can account for how the parcel should be handled as well as where it should go. \textit{Destination Determining} consumes Identification Data and yields \textit{Destination Data}. The scanner's structural view comprises the \textit{Optical Sensor}, \textit{Decoder Module}, and \textit{Warehouse Database}.
+
+\textbf{3. Route or process manually.} \textit{Parcel Routing} consumes Destination Data and Operating Method and requires the Conveyor System. Its structural view comprises the \textit{Conveyor Belt}, \textit{Drive Motor}, \textit{Roller Assembly}, and \textit{Robotic Arm}; the arm consists of the \textit{Smart Controller}. Alternatively, when the operator is present and Automatic Ability is \textit{need of human}, \textit{Human Processing} handles special cases. Either path yields a \textit{Sorted Parcel}, bringing the alternatives back to a common confirmation step.
+
+\textbf{4. Confirm.} With the Sorted Parcel and Sorting Supervisor present, \textit{Confirming} changes Parcel Sorting Status to \textit{sorted}. The status change therefore follows the selected handling path and confirmation.
+
+\section{Modeling Rationale}
+
+The model separates the decision about automatic ability from the handling itself. This makes the alternatives explicit: suitable parcels follow an information-driven routing path, while special cases can be handled by the operator. Both paths lead to confirmation, giving the process a shared completion point rather than treating manual handling as outside the system.
+
+Identification Data, Destination Data, and Operating Method link information produced upstream to routing. The structural views show the resources on which identification and physical routing depend, making their roles visible within the larger process. The model classifies Parcel as an informational object and Sorted Parcel as a physical object.
+
+Confirmation marks the final status change, whereas Operator Workload captures the intended value for the beneficiary. Shipment Scheduling provides a separate view of demand: even with automation, a change in the volume to be sorted can affect workload. The model thus relates the sorting outcome to both the handling resources and the conditions under which they operate. A distinctive design choice is to retain human processing as an alternative within the same flow: automation can reduce routine work, but its suitability must be assessed for each parcel. The workload states express the intended benefit rather than a guarantee that workload will always be low, since incoming demand can change.
+
+\end{document}
+
+
